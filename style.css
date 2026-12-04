@@ -11,6 +11,9 @@ h1,h2,h3{font-family:var(--sans);font-weight:600;line-height:1.22;letter-spacing
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 header.site{position:sticky;top:0;z-index:50;background:rgba(249,248,242,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+/* fix: give the top line breathing room away from the screen edge */
+header.site .wrap{padding-left:30px;padding-right:30px}
+@media(max-width:520px){header.site .wrap{padding-left:20px;padding-right:20px}}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--green)}
 .brand img{width:26px;height:auto}
 .brand .wordmark{font-weight:600;letter-spacing:.2em;font-size:13px;color:var(--green)}
