@@ -14,6 +14,8 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(249,248,242,.95);ba
 /* fix: give the top line breathing room away from the screen edge */
 header.site .wrap{padding-left:30px;padding-right:30px}
 @media(max-width:520px){header.site .wrap{padding-left:26px;padding-right:26px}}
+/* keep the six menu items on one line on a phone instead of dropping the last one */
+@media(max-width:560px){nav.links{gap:10px;font-size:12px}header.site .nav{gap:10px}.brand .wordmark{font-size:12px;letter-spacing:.16em}}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--green)}
 .brand img{width:26px;height:auto}
 .brand .wordmark{font-weight:600;letter-spacing:.2em;font-size:13px;color:var(--green)}
