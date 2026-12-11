@@ -229,7 +229,7 @@ button.submit.secondary:hover{background:rgba(21,53,42,.06)}
    International format, digits only, no + and no spaces.
    Example: 2348031234567  (that is 0803 123 4567 in Nigeria)
    ──────────────────────────────────────────────────────────────── */
-var WA_NUMBER = "2340000000000";
+var WA_NUMBER = "";   /* e.g. "2348031234567" — empty until aunty gives the number */
 
 /* fallback address if the number above is still the placeholder */
 var CONTACT_EMAIL = "enquiries@sofiavista.com";
@@ -304,7 +304,7 @@ var CONTACT_EMAIL = "enquiries@sofiavista.com";
   function sendWhatsApp() {
     var data = collect();
     if (!data) return;
-    var target = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(data.text);
+    var target = "https://wa.me/" + cleanWa + "?text=" + encodeURIComponent(data.text);
     lastTarget = target;
     window.location.href = target;
     finish("Your message has opened in WhatsApp with the details already filled in. Press send there and we will pick it up.");
@@ -332,7 +332,8 @@ var CONTACT_EMAIL = "enquiries@sofiavista.com";
   var wanted = (new URLSearchParams(location.search).get("topic") || "").toLowerCase();
   if (PRESETS[wanted]) { document.getElementById("topic").value = PRESETS[wanted]; }
 
-  var waReady = /^[0-9]{10,15}$/.test(WA_NUMBER);
+  var cleanWa = (WA_NUMBER || "").replace(/[^0-9]/g, "");
+  var waReady = cleanWa.length >= 10 && cleanWa.length <= 15 && !/^0+$/.test(cleanWa) && cleanWa.indexOf("0000000") === -1;
   var submitBtn = document.getElementById("submitBtn");
   if (!waReady) {
     /* no WhatsApp number yet — email becomes the primary action */
