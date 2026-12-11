@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a call — Sofia Vista</title>
+<meta name="description" content="Request a call with Sofia Vista. Tell us what you need and we will come back to you to arrange a time.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo-mark.png">
+<style>
+@font-face{font-family:"Lora";src:url("lora-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lora";src:url("lora-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"InterVar";src:url("InterVariable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --forest:#15352a;
+  --forest-deep:#0f2720;
+  --ink:#1d2b26;
+  --muted:#5c6b64;
+  --line:#e2e5e0;
+  --cream:#f6f4ee;
+  --gold:#b98b4e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"InterVar",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;line-height:1.6;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.shell{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);min-height:100vh}
+
+/* ---------- left panel ---------- */
+.side{
+  background:var(--forest);color:#f3f1e8;
+  padding:56px clamp(28px,5vw,72px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.side:after{
+  content:"";position:absolute;right:-120px;bottom:-140px;width:380px;height:380px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.10);
+}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Lora",serif;letter-spacing:.14em;font-size:15px}
+.brand img{width:38px;height:38px}
+.brand span{opacity:.92}
+.side h1{
+  font-family:"Lora",serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);
+  line-height:1.2;margin:48px 0 18px;letter-spacing:-.01em;
+}
+.side p{color:rgba(243,241,232,.78);max-width:36ch;margin:0 0 12px}
+.side ul{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:14px;max-width:40ch}
+.side li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:rgba(243,241,232,.86)}
+.tick{flex:0 0 auto;width:20px;height:20px;margin-top:2px;border-radius:50%;background:rgba(185,139,78,.22);display:flex;align-items:center;justify-content:center}
+.tick svg{width:11px;height:11px;stroke:#e5c69a;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.side .foot{font-size:13px;color:rgba(243,241,232,.5);margin-top:48px}
+
+/* ---------- form panel ---------- */
+.main{padding:56px clamp(24px,5vw,80px) 72px;display:flex;flex-direction:column;justify-content:center}
+.card{width:100%;max-width:560px;margin:0 auto}
+.toplink{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);text-decoration:none;margin-bottom:28px}
+.toplink:hover{color:var(--forest)}
+.toplink svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h2.formtitle{font-family:"Lora",serif;font-weight:400;font-size:clamp(24px,2.4vw,30px);margin:0 0 6px}
+.lede{color:var(--muted);font-size:15px;margin:0 0 28px}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:18px}
+label{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+label .opt{text-transform:none;letter-spacing:0;color:#9aa39d;font-size:12px}
+input,select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s;
+  -webkit-appearance:none;appearance:none;
+}
+textarea{resize:vertical;min-height:96px}
+input:focus,select:focus,textarea:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(21,53,42,.08)}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c6b64' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+.hint{font-size:12.5px;color:#8b968f;margin-top:6px}
+.err{border-color:#b4402f !important;box-shadow:0 0 0 3px rgba(180,64,47,.08) !important}
+.errmsg{color:#b4402f;font-size:12.5px;margin-top:6px;display:none}
+.errmsg.show{display:block}
+
+button.submit{
+  width:100%;margin-top:8px;border:0;border-radius:10px;cursor:pointer;
+  background:var(--forest);color:#f6f4ee;font:inherit;font-weight:600;font-size:16px;
+  padding:16px 20px;letter-spacing:.01em;transition:background .15s,transform .05s;
+}
+button.submit:hover{background:var(--forest-deep)}
+button.submit:active{transform:translateY(1px)}
+button.submit:disabled{opacity:.6;cursor:default}
+.trustbar{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 26px}
+.trustbar .dot{width:7px;height:7px;border-radius:50%;background:#3f8f5f;box-shadow:0 0 0 3px rgba(63,143,95,.14);flex:0 0 auto}
+button.submit.secondary{background:transparent;color:var(--forest);border:1px solid var(--forest);margin-top:12px;font-weight:500}
+button.submit.secondary:hover{background:rgba(21,53,42,.06)}
+.altline{margin-top:18px;font-size:14px;color:var(--muted);text-align:center}
+.altline a{color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- success ---------- */
+.done{display:none;text-align:center;padding:20px 0}
+.done.show{display:block}
+.done .ring{width:64px;height:64px;border-radius:50%;background:rgba(21,53,42,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
+.done .ring svg{width:28px;height:28px;stroke:var(--forest);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.done h3{font-family:"Lora",serif;font-weight:400;font-size:24px;margin:0 0 10px}
+.done p{color:var(--muted);font-size:15px;margin:0 auto 14px;max-width:38ch}
+.retry{display:none;font-size:14px;margin:0 auto 20px}
+.retry.show{display:block}
+.retry a{color:var(--forest);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
+.again{background:none;border:1px solid var(--line);border-radius:10px;padding:12px 18px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.again:hover{border-color:var(--forest)}
+
+@media (max-width:880px){
+  .shell{grid-template-columns:1fr;min-height:0}
+  .side{padding:40px 24px 44px}
+  .side h1{font-size:30px;margin:32px 0 14px}
+  .side ul{margin-top:24px}
+  .side .foot{display:none}
+  .main{padding:36px 22px 64px}
+  .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="side">
+    <div>
+      <div class="brand"><img src="logo-mark.png" alt=""><span>SOFIA·VISTA</span></div>
+      <h1>Book a call.</h1>
+      <p>Tell us a little about what you need and we will come back to you to fix a time. No forms to chase, no long back and forth.</p>
+      <ul>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span>A 20 to 30 minute conversation, by phone or online.</span></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span>You speak with a practitioner, not a salesperson.</span></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span>If we are not the right fit, we will say so.</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot">Sofia Vista Ltd · 1 Kayode Otitoju Street, Lekki Phase 1, Lagos</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="card">
+      <a class="toplink" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to Sofia Vista</a>
+
+      <form id="bookForm" novalidate>
+        <h2 class="formtitle">Request a call</h2>
+        <p class="lede">Four fields. We will reply on WhatsApp or by email, whichever you prefer.</p>
+        <div class="trustbar"><span class="dot"></span>Usually answered within one working day · Monday to Friday, 9am – 5pm</div>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Chidinma Okoro" required>
+          <div class="errmsg" data-for="name">Please enter your name.</div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="phone">Phone / WhatsApp</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0803 123 4567" required>
+            <div class="errmsg" data-for="phone">Please enter a number we can reach you on.</div>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="opt">(optional)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="topic">What is this about?</label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose one…</option>
+            <option>HR structures and systems</option>
+            <option>HR process outsourcing</option>
+            <option>Advisory — labour relations, culture and change</option>
+            <option>Performance and transition coaching</option>
+            <option>Coaching for an individual</option>
+            <option>Not sure yet</option>
+          </select>
+          <div class="errmsg" data-for="topic">Please choose what the call is about.</div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="day">Preferred day <span class="opt">(optional)</span></label>
+            <input id="day" name="day" type="text" placeholder="e.g. Tuesday or next week">
+          </div>
+          <div class="field">
+            <label for="when">Preferred time <span class="opt">(optional)</span></label>
+            <select id="when" name="when">
+              <option value="">Any time</option>
+              <option>Morning (9 – 12)</option>
+              <option>Afternoon (12 – 3)</option>
+              <option>Late afternoon (3 – 5)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="note">Anything we should know? <span class="opt">(optional)</span></label>
+          <textarea id="note" name="note" placeholder="A sentence about your organisation or what is not working." maxlength="400"></textarea>
+          <div class="hint">Keep it short — one or two sentences is enough.</div>
+        </div>
+
+        <button class="submit" type="submit" id="submitBtn">Send request by WhatsApp</button>
+        <button class="submit secondary" type="button" id="emailBtn">Send request by email instead</button>
+        <p class="altline">Prefer to write directly? <a href="contact.html">Use the contact page</a>.</p>
+      </form>
+
+      <div class="done" id="done">
+        <div class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>Request ready to send.</h3>
+        <p id="doneText">Your message has been opened in WhatsApp with the details filled in. Press send there and we will pick it up.</p>
+        <p class="retry" id="retryWrap">Nothing opened? <a id="retry" href="#">Tap here instead</a></p>
+        <button class="again" id="again" type="button">Fill the form again</button>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+/* ────────────────────────────────────────────────────────────────
+   SET THIS to the number that should receive booking requests.
+   International format, digits only, no + and no spaces.
+   Example: 2348031234567  (that is 0803 123 4567 in Nigeria)
+   ──────────────────────────────────────────────────────────────── */
+var WA_NUMBER = "2340000000000";
+
+/* fallback address if the number above is still the placeholder */
+var CONTACT_EMAIL = "enquiries@sofiavista.com";
+
+(function () {
+  var form = document.getElementById("bookForm");
+  var done = document.getElementById("done");
+  var doneText = document.getElementById("doneText");
+  var btn = document.getElementById("submitBtn");
+
+  function clearErrors() {
+    document.querySelectorAll(".err").forEach(function (el) { el.classList.remove("err"); });
+    document.querySelectorAll(".errmsg").forEach(function (el) { el.classList.remove("show"); });
+  }
+  function fail(id) {
+    var el = document.getElementById(id);
+    el.classList.add("err");
+    var msg = document.querySelector('.errmsg[data-for="' + id + '"]');
+    if (msg) msg.classList.add("show");
+    el.focus();
+    return false;
+  }
+
+  function collect() {
+    clearErrors();
+
+    var name = document.getElementById("name").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var topic = document.getElementById("topic").value;
+    var day = document.getElementById("day").value.trim();
+    var when = document.getElementById("when").value;
+    var note = document.getElementById("note").value.trim();
+
+    if (name.length < 2) { fail("name"); return null; }
+    if (phone.replace(/[^0-9]/g, "").length < 7) { fail("phone"); return null; }
+    if (!topic) { fail("topic"); return null; }
+
+    var lines = [];
+    lines.push("Hello Sofia Vista — I would like to book a call.");
+    lines.push("");
+    lines.push("Name: " + name);
+    lines.push("Phone: " + phone);
+    if (email) lines.push("Email: " + email);
+    lines.push("About: " + topic);
+    if (day || when) {
+      var pref = [day, when].filter(Boolean).join(", ");
+      lines.push("Preferred time: " + pref);
+    }
+    if (note) { lines.push(""); lines.push(note); }
+    lines.push("");
+    lines.push("(Sent from the Book a call page)");
+
+    return { text: lines.join("\n"), name: name };
+  }
+
+  var lastTarget = "";
+
+  function finish(msg) {
+    doneText.textContent = msg;
+    if (lastTarget) {
+      var r = document.getElementById("retry");
+      r.href = lastTarget;
+      r.textContent = lastTarget.indexOf("mailto:") === 0 ? "Open the email again" : "Open WhatsApp again";
+      document.getElementById("retryWrap").classList.add("show");
+    }
+    form.style.display = "none";
+    done.classList.add("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function sendWhatsApp() {
+    var data = collect();
+    if (!data) return;
+    var target = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(data.text);
+    lastTarget = target;
+    window.location.href = target;
+    finish("Your message has opened in WhatsApp with the details already filled in. Press send there and we will pick it up.");
+  }
+
+  function sendEmail() {
+    var data = collect();
+    if (!data) return;
+    var target = "mailto:" + CONTACT_EMAIL
+      + "?subject=" + encodeURIComponent("Book a call — " + data.name)
+      + "&body=" + encodeURIComponent(data.text);
+    lastTarget = target;
+    window.location.href = target;
+    finish("Your message has opened in your email app with the details already filled in. Press send and we will pick it up.");
+  }
+
+  /* arriving from a page with ?topic=coaching preselects it */
+  var PRESETS = {
+    coaching: "Performance and transition coaching",
+    individual: "Coaching for an individual",
+    support: "HR structures and systems",
+    outsourcing: "HR process outsourcing",
+    advisory: "Advisory — labour relations, culture and change"
+  };
+  var wanted = (new URLSearchParams(location.search).get("topic") || "").toLowerCase();
+  if (PRESETS[wanted]) { document.getElementById("topic").value = PRESETS[wanted]; }
+
+  var waReady = /^[0-9]{10,15}$/.test(WA_NUMBER);
+  var submitBtn = document.getElementById("submitBtn");
+  if (!waReady) {
+    /* no WhatsApp number yet — email becomes the primary action */
+    submitBtn.style.display = "none";
+    var eb = document.getElementById("emailBtn");
+    eb.textContent = "Send request";
+    eb.classList.remove("secondary");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (waReady) { sendWhatsApp(); } else { sendEmail(); }
+  });
+
+  document.getElementById("emailBtn").addEventListener("click", sendEmail);
+
+  document.getElementById("again").addEventListener("click", function () {
+    done.classList.remove("show");
+    form.style.display = "";
+    form.reset();
+    clearErrors();
+    lastTarget = "";
+    document.getElementById("retryWrap").classList.remove("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
