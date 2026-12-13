@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing — Learnence</title>
+<meta name="description" content="Learnence pricing. Free practice daily, or full access to every subject, explanation and timed paper from ₦1,500 a month.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="og.png">
+<meta property="og:site_name" content="Learnence">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo-mark.png" alt="" class="brand-mark"><span class="brand-text">Learnence</span><span class="brand-tag">JAMB · WAEC · NECO</span></a>
+    <nav class="site-nav" data-pm-nav data-page="pricing"></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Pricing</span>
+      <h1>Simple plans</h1>
+      <p class="lede">Free practice every day. Pay only when you want the whole bank, the explanations and the timed papers.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <p class="fine" id="accessStatus" style="margin-bottom:16px"></p>
+
+      <div class="price">
+        <div class="card">
+          <h3>Free</h3>
+          <div class="amount">₦0</div>
+          <p class="fine">No card, no sign-up</p>
+          <ul>
+            <li>30 free questions in total, all subjects</li>
+            <li>Corrections and scores when the paper ends</li>
+            <li>Free browsing in the library</li>
+            <li>All three exams</li>
+          </ul>
+          <a class="btn ghost" href="jamb.html">Start practising</a>
+        </div>
+
+        <div class="card hl">
+          <h3>Monthly</h3>
+          <div class="amount">₦1,500</div>
+          <p class="fine">30 days, all exams</p>
+          <ul>
+            <li>Unlimited questions, every subject</li>
+            <li>The explanation for every answer, at the end of each paper</li>
+            <li>Timed practice papers</li>
+            <li>Best-score tracking on your device</li>
+          </ul>
+          <button class="btn" type="button" data-pay="month">Pay ₦1,500 by transfer</button>
+        </div>
+
+        <div class="card">
+          <h3>Three months</h3>
+          <div class="amount">₦3,000</div>
+          <p class="fine">90 days — works out to ₦1,000 a month</p>
+          <ul>
+            <li>Everything in Monthly</li>
+            <li>Covers you to the exam itself</li>
+            <li>Best value if you are writing this year</li>
+          </ul>
+          <button class="btn" type="button" data-pay="term">Pay ₦3,000 by transfer</button>
+        </div>
+      </div>
+
+      <div class="card" id="codeBox" style="margin-top:18px">
+        <h3>Already paid?</h3>
+        <p class="fine">Send the transfer, then message us on WhatsApp with your proof. You will get a code like <strong>LW1M-XXXXX</strong> back. Paste it here to unlock this device.</p>
+        <div class="codeform">
+          <input id="codeInput" type="text" placeholder="LW1M-XXXXX" autocapitalize="characters" spellcheck="false">
+          <button class="btn" type="button" id="codeBtn">Unlock</button>
+        </div>
+        <p class="fine" id="codeNote"></p>
+        <p class="fine">Transfer to <strong>OPay 8069564602</strong> &middot; EBUBE LAWRENCE AGHACHUKWU.
+          <br><a data-wa-proof href="https://wa.me/2348069564602" style="display:none">Send your proof on WhatsApp</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap narrow">
+      <h2 class="sec">Questions people ask</h2>
+
+      <p><strong>Do I need an account?</strong><br>
+      Not yet. Access is remembered on the device you unlock. On a new phone, send your code and we will move it over.</p>
+
+      <p><strong>Are these real past questions?</strong><br>
+      No, and that is deliberate. They are original questions written in exam style, so they still work when the exam body changes its paper. Copying official papers would also be copyright infringement.</p>
+
+      <p><strong>Will this predict my score?</strong><br>
+      It shows how ready you are, subject by subject. It is not a forecast of your result.</p>
+
+      <p><strong>Can I use it on two phones?</strong><br>
+      Message us with your code and we will sort it out.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><strong>Learnence</strong>Practice for JAMB, WAEC and NECO, written for Nigerian students.</div>
+      <div><strong>Exams</strong><a href="jamb.html">JAMB</a><br><a href="waec.html">WAEC</a><br><a href="neco.html">NECO</a></div>
+      <div><strong>More</strong><a href="past-questions.html">Practice papers</a><br><a href="library.html">Library</a><br><a href="pricing.html">Pricing</a></div>
+    </div>
+    <div class="fine">© Learnence. Questions are original works written in examination style.</div>
+  </div>
+</footer>
+
+<script src="bank.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
